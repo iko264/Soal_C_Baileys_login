@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Baileys WhatsApp Login</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="login-container">
+        <div class="login-box">
+            <!-- Header -->
+            <div class="header">
+                <div class="logo">
+                    <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.67-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462.106 2.864.748 4.013.65 1.157 1.813 1.957 2.96 1.957 1.147 0 2.31-.8 2.96-1.957.642-1.149.748-2.551.748-4.013 0-1.462-.768-2.182-1.04-2.479-.272-.298-.52-.372-.792-.372z" fill="currentColor"/>
+                        <circle cx="12" cy="12" r="11" stroke="currentColor" stroke-width="2" fill="none"/>
+                    </svg>
+                </div>
+                <h1>WhatsApp Login</h1>
+                <p class="subtitle">Scan QR code dengan WhatsApp Anda</p>
+            </div>
+
+            <!-- Main Content -->
+            <div class="content">
+                <!-- Step 1: Phone Number Input -->
+                <div id="step-phone" class="step active">
+                    <div class="form-group">
+                        <label for="phoneInput">Nomor Telepon</label>
+                        <div class="phone-input-wrapper">
+                            <span class="country-code">+62</span>
+                            <input 
+                                type="tel" 
+                                id="phoneInput" 
+                                placeholder="812345678" 
+                                autocomplete="off"
+                                pattern="[0-9]*"
+                            >
+                        </div>
+                        <small class="hint">Masukkan nomor tanpa 0 di awal (contoh: 812345678)</small>
+                    </div>
+                    <button class="btn btn-primary" onclick="requestLogin()">
+                        <span>Lanjutkan</span>
+                    </button>
+                </div>
+
+                <!-- Step 2: QR Code -->
+                <div id="step-qr" class="step">
+                    <div class="qr-container">
+                        <div class="qr-frame">
+                            <img id="qrImage" src="" alt="QR Code" class="qr-image">
+                            <div class="qr-loading" id="qrLoading" style="display: none;">
+                                <div class="spinner"></div>
+                                <p>Menghasilkan QR Code...</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="instructions">
+                        <h3>Instruksi:</h3>
+                        <ol>
+                            <li>Buka WhatsApp di ponsel Anda</li>
+                            <li>Ketuk <strong>Menu</strong> atau <strong>Pengaturan</strong></li>
+                            <li>Pilih <strong>Linked Devices</strong></li>
+                            <li>Arahkan kamera ke QR code di bawah</li>
+                        </ol>
+                    </div>
+                    <div class="status-info">
+                        <p id="statusText">Menunggu scan...</p>
+                        <div class="status-dot" id="statusDot"></div>
+                    </div>
+                    <button class="btn btn-secondary" onclick="goBackToPhone()">
+                        Kembali
+                    </button>
+                </div>
+
+                <!-- Step 3: Connected -->
+                <div id="step-connected" class="step">
+                    <div class="success-icon">
+                        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41L9 16.17z" fill="currentColor"/>
+                        </svg>
+                    </div>
+                    <h2>Berhasil Terhubung!</h2>
+                    <p class="connected-info" id="connectedInfo">WhatsApp Anda telah berhasil terhubung</p>
+                    <button class="btn btn-primary" onclick="logout()">
+                        Logout
+                    </button>
+                </div>
+
+                <!-- Error State -->
+                <div id="step-error" class="step">
+                    <div class="error-icon">
+                        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z" fill="currentColor"/>
+                        </svg>
+                    </div>
+                    <h2>Koneksi Gagal</h2>
+                    <p class="error-message" id="errorMessage">Terjadi kesalahan saat menghubungkan</p>
+                    <button class="btn btn-secondary" onclick="goBackToPhone()">
+                        Coba Lagi
+                    </button>
+                </div>
+            </div>
+
+            <!-- Footer -->
+            <div class="footer">
+                <p>Aman & Terenkripsi</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
